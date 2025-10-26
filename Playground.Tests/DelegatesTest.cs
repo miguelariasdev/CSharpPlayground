@@ -20,18 +20,11 @@ public class DelegatesTest : IClassFixture<TestFixture>
         var originalOut = Console.Out;
         Console.SetOut(sw);
 
-        try
-        {
         // Act
-            _delegates.DelegateExample();
+        _delegates.DelegateExample();
 
         // Assert
-            var output = sw.ToString().Trim();
-            Assert.Equal("Text to print", output);
-        }
-        finally
-        {
-            Console.SetOut(originalOut);
-        }
+        var output = sw.ToString().Trim();
+        Assert.Equal("Text to print", output);
     }
 }
